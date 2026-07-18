@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback de Cliente - Local Vegano</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- VISTA DEL FORMULARIO -->
+        <div id="form-view">
+            <h1>Evaluá tu compra</h1>
+
+            <form id="feedback-form">
+                <!-- Slider de 3 posiciones. Valor inicial 2 (Neutro/Centro) -->
+                <div class="slider-wrapper">
+                    <input type="range" id="satisfaction-slider" min="1" max="3" value="2" step="1">
+                    <div class="slider-labels">
+                        <span>Malo</span>
+                        <span>Regular</span>
+                        <span>Bueno</span>
+                    </div>
+                </div>
+
+                <textarea id="comment-box" placeholder="Dejanos tu opinión (opcional)"></textarea>
+
+                <!-- Mensaje de error para validación de negocio -->
+                <div id="error-msg" class="error-message">
+                    Por favor, utiliza términos acordes a nuestros valores veganos.
+                </div>
+
+                <!-- Botón deshabilitado por defecto -->
+                <button type="submit" id="submit-btn" disabled>Enviar</button>
+            </form>
+        </div>
+
+        <!-- VISTA DE ÉXITO (Oculta al inicio) -->
+        <div id="success-view" class="hidden">
+            <div class="success-icon">🌱</div>
+            <h2>¡Gracias por la evaluación!</h2>
+            <!-- Contenedor donde inyectaremos el comentario si existe -->
+            <div id="submitted-comment" class="hidden"></div>
+
+            <!-- NUEVO: Botón para regresar al formulario -->
+            <button type="button" id="back-btn" class="btn-secondary">Volver a evaluar</button>
+        </div>
+    </div>
+    <script src="feedback.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+        /* * 1. ESTILOS BASE Y VARIABLES
+         * Usamos variables CSS para manejar fácilmente nuestra paleta de colores.
+         */
+        :root {
+            --bg-neutro: #f3f4f6;
+            /* Gris muy suave para el estado inicial */
+            --bg-malo: #ff5252;
+            /* Rojo intenso */
+            --bg-regular: #ffeb3b;
+            /* Amarillo vivo */
+            --bg-bueno: #00e676;
+            /* Verde brillante */
+            --primary: #10b981;
+            /* Verde vegano para botones y detalles */
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-neutro);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Transición suave solicitada para el cambio de fondo */
+            transition: background-color 0.5s ease;
+        }
+
+        /* * 2. CONTENEDOR PRINCIPAL (Minimalista y moderno)
+         */
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            text-align: center;
+            margin: 1rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        /* * 3. SELECTOR DE SATISFACCIÓN (Slider)
+         */
+        .slider-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        /* Estilo de la pista (track) */
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+
+        /* Estilo del "botón" deslizador (thumb) */
+        input[type=range]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.1s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Etiquetas debajo del slider */
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* * 4. COMENTARIOS Y BOTONES
+         */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            resize: none;
+            /* Evita que rompan el diseño */
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea.input-error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            text-align: left;
+            margin-bottom: 1rem;
+            display: none;
+            /* Oculto por defecto */
+        }
+
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #059669;
+        }
+
+        button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Estilo para el botón secundario (Regresar) */
+        button.btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            margin-top: 1.5rem;
+        }
+
+        button.btn-secondary:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+            /* Un verde muy tenue de fondo al pasar el mouse */
+        }
+
+        /* * 5. FEEDBACK POST-ENVÍO
+         */
+        .hidden {
+            display: none !important;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        #submitted-comment {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+        }
